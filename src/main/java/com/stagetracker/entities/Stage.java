@@ -7,10 +7,9 @@ import java.util.List;
 @Entity
 @Table(name = "stages")
 public class Stage {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  // FIXED
+    private Long id;
 
     @ManyToOne
     @JoinColumn(name = "stagiaire_id")
@@ -20,24 +19,26 @@ public class Stage {
     @JoinColumn(name = "tuteur_id")
     private Tuteur tuteur;
 
+    @Column
     private LocalDate dateDebut;
+
+    @Column
     private LocalDate dateFin;
 
     @Column(nullable = false)
     private String statut;  // En attente, En cours, Terminé
 
-    @OneToMany(mappedBy = "stage")
+    @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Jalon> jalons;
 
-    @OneToMany(mappedBy = "stage")
+    @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Evaluation> evaluations;
 
-    @OneToMany(mappedBy = "stage")
+    @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Rapport> rapports;
 
-    // Getters & Setters
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
     public Stagiaire getStagiaire() { return stagiaire; }
     public void setStagiaire(Stagiaire stagiaire) { this.stagiaire = stagiaire; }

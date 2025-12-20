@@ -2,8 +2,10 @@ package com.stagetracker.repositories;
 
 import com.stagetracker.entities.Entreprise;
 
-public class EntrepriseRepository extends BaseRepository<Entreprise> {
-    public EntrepriseRepository() {
-        super(Entreprise.class);
-    }
+public interface EntrepriseRepository extends GenericRepository<Entreprise, Integer> {
+    Entreprise findById(Long id);
+
+    Entreprise findByName(Long name);
+
+    Entreprise findByName(String name);
 }
