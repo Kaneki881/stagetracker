@@ -8,7 +8,7 @@ import java.util.List;
 @Table(name = "stages")
 public class Stage {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)  // FIXED
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
@@ -25,8 +25,9 @@ public class Stage {
     @Column
     private LocalDate dateFin;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String statut;  // En attente, En cours, Terminé
+    private StatutStage statut;
 
     @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Jalon> jalons;
@@ -52,8 +53,8 @@ public class Stage {
     public LocalDate getDateFin() { return dateFin; }
     public void setDateFin(LocalDate dateFin) { this.dateFin = dateFin; }
 
-    public String getStatut() { return statut; }
-    public void setStatut(String statut) { this.statut = statut; }
+    public StatutStage getStatut() { return statut; }
+    public void setStatut(StatutStage statut) { this.statut = statut; }
 
     public List<Jalon> getJalons() { return jalons; }
     public void setJalons(List<Jalon> jalons) { this.jalons = jalons; }

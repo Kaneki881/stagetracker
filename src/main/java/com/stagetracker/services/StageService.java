@@ -3,19 +3,22 @@ package com.stagetracker.services;
 import com.stagetracker.entities.Stage;
 import com.stagetracker.entities.StatutStage;
 import com.stagetracker.repositories.StageRepository;
-import com.stagetracker.repositories.impl.StageRepositoryImpl;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class StageService {
 
-    private final StageRepository repo = new StageRepositoryImpl();
+    private final StageRepository repo;
+
+    public StageService(StageRepository repo) {
+        this.repo = repo;
+    }
 
     public void save(Stage stage) {
-
         if (stage.getDateDebut().isAfter(stage.getDateFin()))
             throw new IllegalArgumentException("Dates incohérentes");
-
         repo.save(stage);
     }
 
@@ -35,7 +38,5 @@ public class StageService {
         return repo.findByTuteur(tuteurId);
     }
 
-    public List<Stage> findByEntreprise(Long entrepriseId) {
-        return repo.findByEntreprise(entrepriseId);
-    }
+
 }

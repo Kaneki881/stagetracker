@@ -7,7 +7,9 @@ import com.stagetracker.config.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import java.util.List;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class StageRepositoryImpl implements StageRepository {
 
     @Override
@@ -53,15 +55,7 @@ public class StageRepositoryImpl implements StageRepository {
         return list;
     }
 
-    @Override
-    public List<Stage> findByEntreprise(Long entrepriseId) {
-        Session s = HibernateUtil.getSessionFactory().openSession();
-        List<Stage> list = s.createQuery("from Stage st where st.stagiaire.entreprise.id = :id", Stage.class)
-                .setParameter("id", entrepriseId)
-                .list();
-        s.close();
-        return list;
-    }
+
 
     @Override
     public List<Stage> findByTuteur(Long tuteurId) {

@@ -4,8 +4,17 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.context.ConfigurableApplicationContext;
 
 public class MainApp extends Application {
+
+    private static ConfigurableApplicationContext context;
+
+    @Override
+    public void init() {
+        context = new SpringApplicationBuilder(SpringBootLauncher.class).run();
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -14,10 +23,17 @@ public class MainApp extends Application {
                 getClass().getResource("/view/stage_list.fxml")
         );
 
+        loader.setControllerFactory(context::getBean);
+
         Scene scene = new Scene(loader.load());
         stage.setTitle("StageTracker — Suivi des stages");
         stage.setScene(scene);
         stage.show();
+    }
+
+    @Override
+    public void stop() {
+        context.close();
     }
 
     public static void main(String[] args) {
