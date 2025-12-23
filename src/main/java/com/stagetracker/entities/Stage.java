@@ -9,7 +9,7 @@ import java.util.List;
 public class Stage {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @ManyToOne
     @JoinColumn(name = "stagiaire_id")
@@ -38,8 +38,8 @@ public class Stage {
     @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Rapport> rapports;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
 
     public Stagiaire getStagiaire() { return stagiaire; }
     public void setStagiaire(Stagiaire stagiaire) { this.stagiaire = stagiaire; }

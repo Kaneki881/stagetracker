@@ -2,8 +2,9 @@ package com.stagetracker.repositories;
 
 import com.stagetracker.entities.Tuteur;
 import java.util.List;
+import org.springframework.stereotype.Repository;
 
-public interface TuteurRepository extends GenericRepository<Tuteur, Integer> {
-    Tuteur findByEmail(String email);
-    List<Tuteur> findByEntreprise(Long entrepriseId);
+@Repository
+public interface TuteurRepository extends GenericRepository<Tuteur, Long> {
+    List<Tuteur> findByEntrepriseId(Long entrepriseId);
 }

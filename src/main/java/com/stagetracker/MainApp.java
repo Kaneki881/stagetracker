@@ -20,14 +20,16 @@ public class MainApp extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/view/stage_list.fxml")
+                getClass().getResource("/view/login.fxml")
         );
 
         loader.setControllerFactory(context::getBean);
 
         Scene scene = new Scene(loader.load());
-        stage.setTitle("StageTracker — Suivi des stages");
+        stage.setTitle("StageTracker - Connexion");
         stage.setScene(scene);
+        stage.setResizable(false);
+        stage.centerOnScreen();
         stage.show();
     }
 

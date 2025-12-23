@@ -8,14 +8,144 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.stagetracker.controllers.StageDetailController"
-      spacing="10" padding="10">
+      spacing="20" styleClass="pane" stylesheets="@../styles/modern.css">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
 
-    <Label text="Détail du Stage" style="-fx-font-size:16px"/>
+    <!-- Header -->
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="Détails du Stage" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Retour" onAction="#retour" styleClass="secondary"/>
+        <Button text="Imprimer" onAction="#imprimer" styleClass="secondary"/>
+        <Button text="Sauvegarder" onAction="#save" styleClass="primary"/>
+    </HBox>
 
-    <TableView fx:id="jalonTable"/>
-    <TableView fx:id="evaluationTable"/>
-    <TableView fx:id="rapportTable"/>
+    <!-- Stage Information -->
+    <VBox spacing="16" styleClass="card">
+        <Label text="Informations générales" styleClass="section"/>
+        <GridPane hgap="16" vgap="12">
+            <Label text="Stagiaire" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="stagiaireLabel" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+            
+            <Label text="Tuteur" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="tuteurLabel" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+            
+            <Label text="Entreprise" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="entrepriseLabel" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+            
+            <Label text="Date de début" GridPane.columnIndex="0" GridPane.rowIndex="3" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="dateDebutLabel" GridPane.columnIndex="1" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+            
+            <Label text="Date de fin" GridPane.columnIndex="0" GridPane.rowIndex="4" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="dateFinLabel" GridPane.columnIndex="1" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+            
+            <Label text="Statut" GridPane.columnIndex="0" GridPane.rowIndex="5" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="statutLabel" GridPane.columnIndex="1" GridPane.rowIndex="5" style="-fx-font-weight: bold;"/>
+        </GridPane>
+    </VBox>
 
-    <Button text="Sauvegarder" onAction="#save"/>
+    <!-- Progress Overview -->
+    <HBox spacing="16">
+        <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Progression globale" styleClass="section"/>
+            <ProgressBar fx:id="progressBar" prefWidth="300" progress="0"/>
+            <Label fx:id="progressLabel" text="0% complété" style="-fx-text-fill: -fx-text-secondary;"/>
+        </VBox>
+        
+        <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Statistiques" styleClass="section"/>
+            <HBox spacing="16">
+                <VBox spacing="4">
+                    <Label text="Jalons" style="-fx-font-size: 12px; -fx-text-fill: -fx-text-secondary;"/>
+                    <Label fx:id="jalonsCountLabel" text="0/0" styleClass="title" style="-fx-text-fill: -fx-primary-color;"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Évaluations" style="-fx-font-size: 12px; -fx-text-fill: -fx-text-secondary;"/>
+                    <Label fx:id="evaluationsCountLabel" text="0/0" styleClass="title" style="-fx-text-fill: -fx-accent-color;"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Rapports" style="-fx-font-size: 12px; -fx-text-fill: -fx-text-secondary;"/>
+                    <Label fx:id="rapportsCountLabel" text="0/0" styleClass="title" style="-fx-text-fill: -fx-secondary-color;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Tabs for detailed information -->
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        <Tab text="Jalons">
+            <VBox spacing="12" styleClass="card">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Liste des jalons" styleClass="section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Ajouter un jalon" onAction="#ajouterJalon" styleClass="success"/>
+                </HBox>
+                
+                <TableView fx:id="jalonTable" VBox.vgrow="ALWAYS" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="jalonTitreColumn" text="Titre" prefWidth="200"/>
+                        <TableColumn fx:id="jalonDateColumn" text="Date limite" prefWidth="120"/>
+                        <TableColumn fx:id="jalonStatutColumn" text="Statut" prefWidth="100"/>
+                        <TableColumn fx:id="jalonDescriptionColumn" text="Description" prefWidth="300"/>
+                        <TableColumn fx:id="jalonActionsColumn" text="Actions" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <Tab text="Évaluations">
+            <VBox spacing="12" styleClass="card">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Évaluations du stage" styleClass="section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Nouvelle évaluation" onAction="#ajouterEvaluation" styleClass="success"/>
+                </HBox>
+                
+                <TableView fx:id="evaluationTable" VBox.vgrow="ALWAYS" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="evaluationDateColumn" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="evaluationEvaluateurColumn" text="Évaluateur" prefWidth="150"/>
+                        <TableColumn fx:id="evaluationNoteColumn" text="Note" prefWidth="80"/>
+                        <TableColumn fx:id="evaluationCommentaireColumn" text="Commentaire" prefWidth="350"/>
+                        <TableColumn fx:id="evaluationActionsColumn" text="Actions" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <Tab text="Rapports">
+            <VBox spacing="12" styleClass="card">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Rapports de stage" styleClass="section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Ajouter un rapport" onAction="#ajouterRapport" styleClass="success"/>
+                </HBox>
+                
+                <TableView fx:id="rapportTable" VBox.vgrow="ALWAYS" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="rapportTitreColumn" text="Titre" prefWidth="200"/>
+                        <TableColumn fx:id="rapportDateColumn" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="rapportTypeColumn" text="Type" prefWidth="100"/>
+                        <TableColumn fx:id="rapportStatutColumn" text="Statut" prefWidth="100"/>
+                        <TableColumn fx:id="rapportActionsColumn" text="Actions" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <Tab text="Documents">
+            <VBox spacing="12" styleClass="card">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Documents associés" styleClass="section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Téléverser" onAction="#televerserDocument" styleClass="success"/>
+                </HBox>
+                
+                <ListView fx:id="documentsListView" VBox.vgrow="ALWAYS" prefHeight="200"/>
+            </VBox>
+        </Tab>
+    </TabPane>
 </VBox>
 

@@ -2,44 +2,40 @@ package com.stagetracker.services;
 
 import com.stagetracker.entities.Jalon;
 import com.stagetracker.repositories.JalonRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
+@Service
+@RequiredArgsConstructor
+@Transactional
 public class JalonService {
 
-    private JalonRepository repo = new JalonRepository() {
-        @Override
-        public void save(Jalon entity) {
+    private final JalonRepository jalonRepository;
 
-        }
+    public List<Jalon> findAll() {
+        return jalonRepository.findAll();
+    }
 
-        @Override
-        public void update(Jalon entity) {
+    public Jalon findById(Integer id) {  // Changed Long to Integer
+        return jalonRepository.findById(id).orElse(null);
+    }
 
-        }
+    public List<Jalon> findByStageId(Integer stageId) {  // Changed Long to Integer
+        return jalonRepository.findByStageId(stageId);
+    }
 
-        @Override
-        public void delete(Jalon entity) {
+    public Jalon save(Jalon jalon) {
+        return jalonRepository.save(jalon);
+    }
 
-        }
+    public void delete(Jalon jalon) {
+        jalonRepository.delete(jalon);
+    }
 
-        @Override
-        public Jalon findById(Integer integer) {
-            return null;
-        }
-
-        @Override
-        public List<Jalon> findAll() {
-            return List.of();
-        }
-
-        @Override
-        public List<Jalon> findByStage(Long stageId) {
-            return List.of();
-        }
-    };
-
-    // Changer Integer → Long
-    public List<Jalon> findByStage(Long stageId) {
-        return repo.findByStage(stageId);
+    public void deleteById(Integer id) {  // Changed Long to Integer
+        jalonRepository.deleteById(id);
     }
 }

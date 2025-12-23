@@ -1,25 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.stagetracker.controllers.DashboardController">
+            fx:controller="com.stagetracker.controllers.DashboardController"
+            style="-fx-background-color: #f8f9fa;">
 
+    <!-- Header Moderne -->
     <top>
-        <Label text="StageTracker - Dashboard"
-               style="-fx-font-size:18px;-fx-padding:10;" />
+        <VBox style="-fx-background-color: white; -fx-border-color: #e9ecef; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+            
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="StageTracker" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Label text="Plateforme de gestion des stages" style="-fx-font-size: 14px; -fx-text-fill: #6c757d;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Déconnexion" onAction="#logout" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 8 16;"/>
+            </HBox>
+        </VBox>
     </top>
 
+    <!-- Main Content -->
     <center>
-        <VBox spacing="10" alignment="CENTER">
-            <Button text="Gérer Stages" onAction="#openStages"/>
-            <Button text="Gérer Stagiaires" onAction="#openStagiaires"/>
-            <Button text="Statistiques" onAction="#openStats"/>
-        </VBox>
-    </center>
-</BorderPane>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background: transparent;">
+            <VBox spacing="30" style="-fx-padding: 30;">
+                
+                <!-- Cartes d'Actions Modernes -->
+                <VBox spacing="20">
+                    <Label text="Gestion" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    
+                    <HBox spacing="20">
+                        <!-- Stagiaires Card -->
+                        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Region style="-fx-background-color: #e3f2fd; -fx-background-radius: 8; -fx-pref-width: 40; -fx-pref-height: 40;"/>
+                                <VBox spacing="5">
+                                    <Label text="Gestion des Stagiaires" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Ajoutez et gérez les stagiaires" style="-fx-font-size: 13px; -fx-text-fill: #6c757d;"/>
+                                </VBox>
+                            </HBox>
+                            <Button text="Gérer les stagiaires" onAction="#openStagiaires" prefWidth="200" prefHeight="40" 
+                                    style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;"/>
+                        </VBox>
 
+                        <!-- Stages Card -->
+                        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Region style="-fx-background-color: #d4edda; -fx-background-radius: 8; -fx-pref-width: 40; -fx-pref-height: 40;"/>
+                                <VBox spacing="5">
+                                    <Label text="Gestion des Stages" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Créez et suivez les stages" style="-fx-font-size: 13px; -fx-text-fill: #6c757d;"/>
+                                </VBox>
+                            </HBox>
+                            <Button text="Gérer les stages" onAction="#openStages" prefWidth="200" prefHeight="40" 
+                                    style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="20">
+                        <!-- Entreprises Card -->
+                        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Region style="-fx-background-color: #fff3cd; -fx-background-radius: 8; -fx-pref-width: 40; -fx-pref-height: 40;"/>
+                                <VBox spacing="5">
+                                    <Label text="Gestion des Entreprises" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Gérez les entreprises partenaires" style="-fx-font-size: 13px; -fx-text-fill: #6c757d;"/>
+                                </VBox>
+                            </HBox>
+                            <Button text="Gérer les entreprises" onAction="#openEntreprises" prefWidth="200" prefHeight="40" 
+                                    style="-fx-background-color: #ffc107; -fx-text-fill: #212529; -fx-background-radius: 8; -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <!-- Tuteurs Card -->
+                        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Region style="-fx-background-color: #f8d7da; -fx-background-radius: 8; -fx-pref-width: 40; -fx-pref-height: 40;"/>
+                                <VBox spacing="5">
+                                    <Label text="Gestion des Tuteurs" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Gérez les tuteurs et superviseurs" style="-fx-font-size: 13px; -fx-text-fill: #6c757d;"/>
+                                </VBox>
+                            </HBox>
+                            <Button text="Gérer les tuteurs" onAction="#openTuteurs" prefWidth="200" prefHeight="40" 
+                                    style="-fx-background-color: #6f42c1; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Rapports Section -->
+                <VBox spacing="20">
+                    <Label text="Rapports et Analyses" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    
+                    <HBox spacing="20">
+                        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Region style="-fx-background-color: #e2e3e5; -fx-background-radius: 8; -fx-pref-width: 40; -fx-pref-height: 40;"/>
+                                <VBox spacing="5">
+                                    <Label text="Rapports" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Label text="Générez des rapports détaillés" style="-fx-font-size: 13px; -fx-text-fill: #6c757d;"/>
+                                </VBox>
+                            </HBox>
+                            <HBox spacing="10">
+                                <Button text="Rapports" onAction="#openRapports" prefWidth="120" prefHeight="35" 
+                                        style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-background-radius: 6;"/>
+                                <Button text="Statistiques" onAction="#openStats" prefWidth="120" prefHeight="35" 
+                                        style="-fx-background-color: #343a40; -fx-text-fill: white; -fx-background-radius: 6;"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

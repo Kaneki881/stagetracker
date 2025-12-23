@@ -2,33 +2,40 @@ package com.stagetracker.services;
 
 import com.stagetracker.entities.Evaluation;
 import com.stagetracker.repositories.EvaluationRepository;
-import com.stagetracker.repositories.impl.EvaluationRepositoryImpl;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Service
+@RequiredArgsConstructor
+@Transactional
 public class EvaluationService {
 
-    private final EvaluationRepository repo = new EvaluationRepositoryImpl();
+    private final EvaluationRepository evaluationRepository;
 
-    public void save(Evaluation e) {
-        if (e.getNote() < 0 || e.getNote() > 20)
-            throw new IllegalArgumentException("Note invalide");
-        repo.save(e);
+    public List<Evaluation> findAll() {
+        return evaluationRepository.findAll();
     }
 
-    public List<Evaluation> findByStage(Long stageId) {
-        return repo.findByStage(stageId);
+    public Evaluation findById(Integer id) {  // Changed Long to Integer
+        return evaluationRepository.findById(id).orElse(null);
     }
 
-    public double calculerMoyenne(Long stageId) {
-        List<Evaluation> evals = repo.findByStage(stageId);
-        double total = 0, poids = 0;
-
-        for (Evaluation e : evals) {
-            total += e.getNote() * e.getPoids();
-            poids += e.getPoids();
-        }
-        return poids == 0 ? 0 : total / poids;
+    public List<Evaluation> findByStageId(Integer stageId) {  // Changed Long to Integer
+        return evaluationRepository.findByStageId(stageId);
     }
 
+    public Evaluation save(Evaluation evaluation) {
+        return evaluationRepository.save(evaluation);
+    }
+
+    public void delete(Evaluation evaluation) {
+        evaluationRepository.delete(evaluation);
+    }
+
+    public void deleteById(Integer id) {  // Changed Long to Integer
+        evaluationRepository.deleteById(id);
+    }
 }

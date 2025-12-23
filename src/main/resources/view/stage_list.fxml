@@ -9,26 +9,68 @@
 <?import javafx.geometry.Insets?>
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.stagetracker.controllers.StageListController"
-      spacing="10">
+      spacing="20" styleClass="pane" stylesheets="@../styles/modern.css">
     <padding>
-        <Insets top="10" right="10" bottom="10" left="10"/>
+        <Insets top="24" right="24" bottom="24" left="24"/>
     </padding>
 
-
-    <HBox spacing="10">
-        <ComboBox fx:id="statutFilter"/>
-        <Button text="Filtrer" onAction="#filtrer"/>
-        <Button text="Nouveau Stage" onAction="#nouveauStage"/>
+    <!-- Header -->
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="Liste des Stages" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Gérer les stagiaires" onAction="#openStagiaires" styleClass="success"/>
+        <Button text="Nouveau Stage" onAction="#nouveauStage" styleClass="primary"/>
     </HBox>
 
-    <TableView fx:id="stageTable">
-        <columns>
-            <TableColumn text="Stagiaire"/>
-            <TableColumn text="Tuteur"/>
-            <TableColumn text="Début"/>
-            <TableColumn text="Fin"/>
-            <TableColumn text="Statut"/>
-        </columns>
-    </TableView>
-</VBox>
+    <!-- Filters Section -->
+    <VBox spacing="16" styleClass="card">
+        <Label text="Filtres" styleClass="section"/>
+        <GridPane hgap="16" vgap="12">
+            <Label text="Statut" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-text-fill: -fx-text-secondary;"/>
+            <ComboBox fx:id="statutFilter" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="Tous les statuts"/>
+            
+            <Label text="Entreprise" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-text-fill: -fx-text-secondary;"/>
+            <ComboBox fx:id="entrepriseFilter" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="Toutes les entreprises"/>
+            
+            <Label text="Tuteur" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-text-fill: -fx-text-secondary;"/>
+            <ComboBox fx:id="tuteurFilter" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="Tous les tuteurs"/>
+            
+            <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Button fx:id="resetFiltersButton" text="Réinitialiser" onAction="#resetFilters" styleClass="secondary"/>
+                <Button fx:id="exportDataButton" text="Exporter" onAction="#exportData" styleClass="secondary"/>
+            </HBox>
+        </GridPane>
+    </VBox>
 
+    <!-- Statistics Section -->
+    <HBox spacing="20" styleClass="compact">
+        <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Total des stages" style="-fx-font-size: 12px; -fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="totalStagesLabel" text="0" styleClass="title" style="-fx-text-fill: -fx-primary-color;"/>
+        </VBox>
+        <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Stages actifs" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="activeStagesLabel" text="0" styleClass="title" style="-fx-text-fill: -fx-accent-color;"/>
+        </VBox>
+        <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Stages terminés" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Label fx:id="completedStagesLabel" text="0" styleClass="title" style="-fx-text-fill: -fx-secondary-color;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Stages Table -->
+    <VBox spacing="16" styleClass="card">
+        <Label text="Stages" styleClass="section"/>
+        <TableView fx:id="stageTable" prefHeight="400">
+            <columns>
+                <TableColumn text="Stagiaire" prefWidth="150"/>
+                <TableColumn text="Tuteur" prefWidth="120"/>
+                <TableColumn text="Entreprise" prefWidth="120"/>
+                <TableColumn text="Date de début" prefWidth="100"/>
+                <TableColumn text="Date de fin" prefWidth="100"/>
+                <TableColumn text="Statut" prefWidth="100"/>
+                <TableColumn text="Actions" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

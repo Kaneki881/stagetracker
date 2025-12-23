@@ -1,21 +1,41 @@
 package com.stagetracker.services;
 
-import com.stagetracker.entities.Evaluation;
 import com.stagetracker.entities.Rapport;
 import com.stagetracker.repositories.RapportRepository;
-import com.stagetracker.repositories.impl.RapportRepositoryImpl;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Service
+@RequiredArgsConstructor
+@Transactional
 public class RapportService {
 
-    private final RapportRepository repo = new RapportRepositoryImpl();
+    private final RapportRepository rapportRepository;
 
-    public void save(Rapport r) {
-        repo.save(r);
+    public List<Rapport> findAll() {
+        return rapportRepository.findAll();
     }
 
-    public List<Rapport> findByStage(Long stageId) {
-        return repo.findByStage(stageId);
+    public Rapport findById(Integer id) {  // Changed Long to Integer
+        return rapportRepository.findById(id).orElse(null);
+    }
+
+    public List<Rapport> findByStageId(Integer stageId) {  // Changed Long to Integer
+        return rapportRepository.findByStageId(stageId);
+    }
+
+    public Rapport save(Rapport rapport) {
+        return rapportRepository.save(rapport);
+    }
+
+    public void delete(Rapport rapport) {
+        rapportRepository.delete(rapport);
+    }
+
+    public void deleteById(Integer id) {  // Changed Long to Integer
+        rapportRepository.deleteById(id);
     }
 }

@@ -9,15 +9,19 @@ import com.stagetracker.services.JalonService;
 import com.stagetracker.services.RapportService;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
+@Component
+@RequiredArgsConstructor
 public class StageDetailController {
 
-    private JalonService jalonService = new JalonService();
-    private EvaluationService evaluationService = new EvaluationService();
-    private RapportService rapportService = new RapportService();
+    // Give each service a DIFFERENT variable name
+    private final JalonService jalonService;
+    private final EvaluationService evaluationService;
+    private final RapportService rapportService;
 
-    @FXML
-    private TableView<Jalon> jalonTable;
+    @FXML private TableView<Jalon> jalonTable;
     @FXML private TableView<Evaluation> evaluationTable;
     @FXML private TableView<Rapport> rapportTable;
 
@@ -25,13 +29,14 @@ public class StageDetailController {
 
     public void loadStage(Stage stage) {
         this.stage = stage;
-        jalonTable.getItems().setAll(jalonService.findByStage(stage.getId()));
-        evaluationTable.getItems().setAll(evaluationService.findByStage(stage.getId()));
-        rapportTable.getItems().setAll(rapportService.findByStage(stage.getId()));
+        // Changed findByStage to findByStageId
+        jalonTable.getItems().setAll(jalonService.findByStageId(stage.getId()));
+        evaluationTable.getItems().setAll(evaluationService.findByStageId(stage.getId()));
+        rapportTable.getItems().setAll(rapportService.findByStageId(stage.getId()));
     }
 
     @FXML
     void save() {
-        // save logic
+        // Add your save logic here
     }
 }

@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.stagetracker.controllers.TuteurController"
-      spacing="10" padding="10">
+      spacing="10" style="-fx-padding: 10;">
 
     <Label text="Gestion des Tuteurs" style="-fx-font-size:16px"/>
 
@@ -24,9 +22,9 @@
 
     <TableView fx:id="tuteurTable">
         <columns>
-            <TableColumn text="Nom"/>
-            <TableColumn text="Email"/>
-            <TableColumn text="Entreprise"/>
+            <TableColumn fx:id="nomColumn" text="Nom"/>
+            <TableColumn fx:id="emailColumn" text="Email"/>
+            <TableColumn fx:id="entrepriseColumn" text="Entreprise"/>
         </columns>
     </TableView>
 

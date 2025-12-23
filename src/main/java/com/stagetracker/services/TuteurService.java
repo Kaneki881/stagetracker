@@ -2,31 +2,37 @@ package com.stagetracker.services;
 
 import com.stagetracker.entities.Tuteur;
 import com.stagetracker.repositories.TuteurRepository;
-import com.stagetracker.repositories.impl.TuteurRepositoryImpl;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Service
+@RequiredArgsConstructor
+@Transactional
 public class TuteurService {
 
-    private final TuteurRepository repo = new TuteurRepositoryImpl();
-
-    public void save(Tuteur t) {
-        repo.save(t);
-    }
-
-    public void delete(Tuteur t) {
-        repo.delete(t);
-    }
+    private final TuteurRepository tuteurRepository;
 
     public List<Tuteur> findAll() {
-        return repo.findAll();
+        return tuteurRepository.findAll();
     }
 
-    public Tuteur findByEmail(String email) {
-        return repo.findByEmail(email);
+    public Tuteur findById(@NonNull Long id) {
+        return tuteurRepository.findById(id).orElse(null);
     }
 
-    public List<Tuteur> findByEntreprise(Long entrepriseId) {
-        return repo.findByEntreprise(entrepriseId);
+    public Tuteur save(Tuteur tuteur) {
+        return tuteurRepository.save(tuteur);
+    }
+
+    public void delete(Tuteur tuteur) {
+        tuteurRepository.delete(tuteur);
+    }
+
+    public void deleteById(@NonNull Long id) {
+        tuteurRepository.deleteById(id);
     }
 }

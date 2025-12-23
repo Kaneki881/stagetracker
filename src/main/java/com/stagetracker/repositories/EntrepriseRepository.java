@@ -1,11 +1,13 @@
 package com.stagetracker.repositories;
 
 import com.stagetracker.entities.Entreprise;
+import org.springframework.stereotype.Repository;
 
-public interface EntrepriseRepository extends GenericRepository<Entreprise, Integer> {
-    Entreprise findById(Long id);
+import java.util.List;
 
-    Entreprise findByName(Long name);
-
-    Entreprise findByName(String name);
+@Repository
+public interface EntrepriseRepository extends GenericRepository<Entreprise, Long> {
+    // Remove all custom methods - GenericRepository already provides findById!
+    // If you need to search by name, use 'nom' (the actual property name):
+    List<Entreprise> findByNom(String nom);
 }

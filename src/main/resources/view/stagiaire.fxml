@@ -1,19 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.stagetracker.controllers.StagiaireController"
-      spacing="10" padding="10">
+      spacing="20" styleClass="pane" stylesheets="@../styles/modern.css">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
 
-    <TextField fx:id="nomField" promptText="Nom"/>
-    <TextField fx:id="emailField" promptText="Email"/>
-    <Button text="Enregistrer" onAction="#save"/>
+    <!-- Header -->
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="Gestion des Stagiaires" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
 
-    <TableView fx:id="stagiaireTable"/>
+    <!-- Form Section -->
+    <VBox spacing="16" styleClass="card">
+        <Label text="Ajouter/Modifier un stagiaire" styleClass="section"/>
+        <GridPane hgap="16" vgap="12">
+            <Label text="Nom complet" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-text-fill: -fx-text-secondary;"/>
+            <TextField fx:id="nomField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="Entrez le nom du stagiaire"/>
+            
+            <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-text-fill: -fx-text-secondary;"/>
+            <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="exemple@email.com"/>
+            
+            <Label text="Téléphone" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-text-fill: -fx-text-secondary;"/>
+            <TextField fx:id="telephoneField" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="Numéro de téléphone"/>
+            
+            <Label text="Entreprise" GridPane.columnIndex="0" GridPane.rowIndex="3" style="-fx-text-fill: -fx-text-secondary;"/>
+            <ComboBox fx:id="entrepriseComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3" promptText="Sélectionnez une entreprise"/>
+            
+            <HBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <Button text="Enregistrer" onAction="#save" styleClass="primary"/>
+                <Button text="Annuler" onAction="#cancel" styleClass="secondary"/>
+                <Button text="Effacer" onAction="#clearForm" styleClass="secondary"/>
+            </HBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Search and Filter -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="card">
+        <VBox spacing="4">
+            <Label text="Recherche" style="-fx-font-size: 12px; -fx-text-fill: -fx-text-secondary;"/>
+            <TextField fx:id="searchField" prefWidth="250" promptText="Rechercher un stagiaire..."/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Entreprise" style="-fx-font-size: 12px; -fx-text-fill: -fx-text-secondary;"/>
+            <ComboBox fx:id="filterEntrepriseComboBox" prefWidth="200" promptText="Toutes"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Appliquer" onAction="#filtrer" styleClass="primary"/>
+        <Button text="Réinitialiser" onAction="#resetFilters" styleClass="secondary"/>
+    </HBox>
+
+    <!-- Table -->
+    <VBox spacing="12" styleClass="card">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Liste des stagiaires" styleClass="section"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="totalCountLabel" text="0 stagiaire(s)" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Button text="Exporter" onAction="#exportData" styleClass="secondary"/>
+        </HBox>
+        
+        <TableView fx:id="stagiaireTable" VBox.vgrow="ALWAYS" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="nomColumn" text="Nom" prefWidth="200"/>
+                <TableColumn fx:id="emailColumn" text="Email" prefWidth="200"/>
+                <TableColumn fx:id="telephoneColumn" text="Téléphone" prefWidth="120"/>
+                <TableColumn fx:id="entrepriseColumn" text="Entreprise" prefWidth="150"/>
+                <TableColumn fx:id="stageActuelColumn" text="Stage actuel" prefWidth="150"/>
+                <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </VBox>
 </VBox>
 
